@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather logger by Vaishnav Balpande</title>
+<meta name="description" content="Logs the weather to its own memory every minute, and hands you the file when you want it.">
+<link rel="canonical" href="https://nodenexus.github.io/WeatherLogger/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Weather logger by Vaishnav Balpande">
+<meta property="og:description" content="Logs the weather to its own memory every minute, and hands you the file when you want it.">
+<meta property="og:url" content="https://nodenexus.github.io/WeatherLogger/">
+<meta property="og:image" content="https://nodenexus.github.io/WeatherLogger/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/WeatherLogger">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Weather logger</h1><p class="lead">Logs the weather to its own memory every minute, and hands you the file when you want it.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/WeatherLogger">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div class="device"><p class="address"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6.4a8 8 0 0 1 11 0M4.8 9a4.8 4.8 0 0 1 6.4 0"/><circle cx="8" cy="11.8" r="1.1" fill="currentColor"/></svg><span>192.168.4.1</span></p><iframe src="device.html" title="The page this board serves"></iframe></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">On the left is the page the board really serves. The board, its sensors and the world around it are simulated.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Time runs 60 times faster here, so a row is logged every second. The download is a real CSV file with the simulated readings.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Stores temperature, humidity and pressure once a minute, whether or not anyone is watching.</li><li>Draws the last hour of temperature on its page.</li><li>Takes the date and time from your phone when you open the page, so no internet is needed.</li><li>Downloads as a CSV file. About a week fits, plus the week before it.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>ESP32 dev board</li><li>BME280 module (I²C)</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">ESP32</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="2">BME280</th><td class="pinname">SDA</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">GPIO21</td></tr><tr><td class="pinname">SCL</td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">GPIO22</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>BME280 to 3.3 V and GND.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>ESP Async WebServer 3.12.1</li><li>Async TCP 3.6.1</li><li>ArduinoJson 7.4.3</li><li>Adafruit BME280 Library 2.3.0</li><li>Adafruit Unified Sensor 1.2.0</li><li>Adafruit BusIO 1.17.4</li></ul></div></div>
+<div><ol class="steps"><li><div>Open <code>WeatherLogger.ino</code> in the Arduino IDE and change <code>AP_PASSWORD</code> near the top (8 characters or more).</div></li><li><div>Choose the board <strong>ESP32 Dev Module</strong> and upload.</div></li><li><div>Join the Wi-Fi network <code>Weather-ESP32</code> with your phone and open <a href="http://192.168.4.1">http://192.168.4.1</a>.</div></li></ol><div class="text"><p>The CSV columns are <code>time</code>, <code>uptime_s</code>, <code>temperature_c</code>, <code>humidity_pct</code> and <code>pressure_hpa</code>. Rows written before anyone opened the page have an empty <code>time</code>, because the board did not know it yet.</p></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>LOG_MS</code></td><td role="cell">60000</td><td role="cell">Time between rows.</td></tr><tr role="row"><td role="cell"><code>MAX_LOG_BYTES</code></td><td role="cell">512 KB</td><td role="cell">When the log reaches this size it becomes the old log and a new one starts.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>The clock is lost when the power goes. Open the page once afterwards to set it again.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>ESP32 Dev Module</strong> (esp32:esp32 4.0.0), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../Cat-Feeder-Automation-System/"><span>Next project</span><b>Cat feeder</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/weather.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
